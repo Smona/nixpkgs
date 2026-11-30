@@ -97,16 +97,11 @@
           autohide = true;
           # this is distracting and not super helpful for me
           show-recents = false;
-          persistent-apps =
-            let
-              thunderbirdPackage = config.home-manager.users.${user.userName}.programs.thunderbird.package;
-            in
-            [
-              "${thunderbirdPackage}/Applications/Thunderbird.app"
-              "${pkgs.slack}/Applications/Slack.app"
-              "${pkgs.kitty}/Applications/kitty.app"
-              "${pkgs.music-assistant-desktop}/Applications/Music Assistant.app"
-            ];
+          persistent-apps = [
+            "${pkgs.slack}/Applications/Slack.app"
+            "${pkgs.kitty}/Applications/kitty.app"
+            "${pkgs.music-assistant-desktop}/Applications/Music Assistant.app"
+          ];
         };
 
         # Defaults for which validation hasn't been added to nix-darwin yet

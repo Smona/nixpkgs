@@ -10,7 +10,7 @@
     {
       programs.thunderbird = {
         enable = true;
-        package = pkgs.thunderbird.override {
+        package = pkgs.thunderbird.override ({
           # Declaratively install extensions.
           # To get the extension ID (key):
           # - download the xpi file
@@ -30,7 +30,10 @@
               install_url = "https://addons.thunderbird.net/thunderbird/downloads/latest/auto-profile-picture/addon-988770-latest.xpi";
             };
           };
-        };
+        } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+          # Override the global MOZ_APP_DATA the firefox module sets via launchctl.
+          appDataDir = "${config.home.homeDirectory}/Library/Thunderbird";
+        });
         profiles = {
           personal = {
             isDefault = true;
@@ -194,6 +197,19 @@
           };
         };
       };
+    };
+
+  den.aspects.thunderbird.darwin =
+    { config, user, ... }:
+    let
+      hm = config.home-manager.users.${user.userName};
+    in
+    {
+      # Pin the copyApps copy rather than the store path, so launches from
+      # Spotlight/Vicinae match the pinned Dock icon.
+      system.defaults.dock.persistent-apps = [
+        "${hm.home.homeDirectory}/${hm.targets.darwin.copyApps.directory}/Thunderbird.app"
+      ];
     };
 
   den.aspects.thunderbird.hmLinux = {
