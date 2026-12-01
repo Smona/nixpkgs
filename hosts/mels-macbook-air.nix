@@ -2,6 +2,12 @@
 {
   den.hosts.aarch64-darwin.Mels-MacBook-Air.users.mel = { };
 
+  den.aspects.Mels-MacBook-Air.homeManager = {
+    roles = {
+      work = true;
+    };
+  };
+
   den.aspects.Mels-MacBook-Air.darwin =
     {
       user,
@@ -91,7 +97,6 @@
           # this is distracting and not super helpful for me
           show-recents = false;
           persistent-apps = [
-            "${pkgs.slack}/Applications/Slack.app"
             "${pkgs.kitty}/Applications/kitty.app"
             "${pkgs.music-assistant-desktop}/Applications/Music Assistant.app"
           ];
@@ -161,9 +166,6 @@
           "keybase"
           "proxy-audio-device" # enable using system volume controls w/ external audio interfaces
           "dozer"
-          # API clients for work
-          "insomnia"
-          "postman"
           "gimp" # Seems to be pretty broken on darwin right now
         ];
       };

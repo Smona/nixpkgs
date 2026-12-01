@@ -3,7 +3,7 @@
   den.aspects.gui = {
     includes = with den.aspects; [
       art
-      (den.batteries.unfree [ "slack" ])
+      work
       (den.batteries.unfree [ "obsidian" ])
     ];
 
@@ -15,9 +15,6 @@
         pkgs,
         ...
       }:
-      let
-        my-slack = (config.lib.nixGL.wrap pkgs.slack);
-      in
       {
         options = with lib; {
           # High-level toggles for different tasks i want to do on each computer.
@@ -34,22 +31,10 @@
           home.packages = with pkgs; [
             # Messaging apps
             vesktop
-            my-slack
 
             # Media apps
             music-assistant-desktop
           ];
-
-          # I like to have slack installed everywhere, but only auto-start it on work machines
-          systemd.user.services.slack = lib.mkIf config.roles.work {
-            Unit.Description = "Slack desktop application";
-            Install.WantedBy = [ "graphical-session.target" ];
-            Service = {
-              ExecStart = "${my-slack}/bin/slack";
-              Restart = "on-failure";
-              RestartSec = 2;
-            };
-          };
         };
       };
   };

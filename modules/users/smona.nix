@@ -129,10 +129,6 @@
 
     # Darwin-only home-manager configuration shared across personal computers.
     hmDarwin = { pkgs, ... }: {
-      roles = {
-        work = true;
-      };
-
       home.packages = with pkgs; [
         colima
         vlc-bin
