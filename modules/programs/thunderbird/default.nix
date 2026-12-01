@@ -200,11 +200,22 @@
     };
 
   den.aspects.thunderbird.darwin =
-    { config, user, ... }:
+    {
+      config,
+      pkgs,
+      user,
+      ...
+    }:
     let
       hm = config.home-manager.users.${user.userName};
     in
     {
+      # Default mail handler. LaunchServices handlers are per-user, so run as the user
+      # rather than root.
+      system.activationScripts.postActivation.text = ''
+        sudo --user=${user.userName} -- ${pkgs.duti}/bin/duti -s org.nixos.thunderbird mailto
+      '';
+
       # Pin the copyApps copy rather than the store path, so launches from
       # Spotlight/Vicinae match the pinned Dock icon.
       system.defaults.dock.persistent-apps = [
