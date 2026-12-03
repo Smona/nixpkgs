@@ -455,6 +455,11 @@
             honor-xdg-activation-with-invalid-serial
         }
 
+        hotkey-overlay {
+            // Don't show overlay on login, i know my hotkeys
+            skip-at-startup
+        }
+
         binds {
             // Keys consist of modifiers separated by + signs, followed by an XKB key name
             // in the end. To find an XKB name for a particular key, you may use a program
