@@ -17,7 +17,7 @@
       posixAliases = {
         l = "ls -1a";
         ls = "eza -gHh --git --group-directories-first";
-        ll = "ls -l --icons"; # icons mess up alignment in grid view
+        ll = "ls -l --icons=auto"; # icons mess up alignment in grid view
         nd = "nix develop -c $SHELL";
       };
     in
