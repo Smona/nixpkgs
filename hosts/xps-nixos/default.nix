@@ -60,7 +60,6 @@
 
       virtualisation.virtualbox.host.enable = true;
       users.extraGroups.vboxusers.members = [ "smona" ];
-      virtualisation.docker.enable = true;
 
       # Laptop stuff
       services.power-profiles-daemon.enable = false;

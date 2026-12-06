@@ -9,6 +9,7 @@
       oom-handling
       printing # Don't need to print from WSL
       networking
+      virtualisation
     ];
 
     nixos = { ... }: {

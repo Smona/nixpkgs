@@ -245,7 +245,6 @@
             extraGroups = [
               "video"
               "input"
-              "docker"
             ];
           };
 
