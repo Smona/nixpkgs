@@ -78,8 +78,12 @@
       };
     };
 
-  den.aspects.noctalia.nixos = {
+  den.aspects.noctalia.nixos = { pkgs, ... }: {
     # Support for calendar events in noctalia.
     services.gnome.evolution-data-server.enable = true;
+
+    # Support for brightness adjustment
+    services.ddccontrol.enable = true;
+    environment.systemPackages = [ pkgs.ddcutil ];
   };
 }
