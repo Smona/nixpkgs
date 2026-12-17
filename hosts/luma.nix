@@ -17,6 +17,7 @@
     amdcpu
     baremetal
     dualboot
+    rgb
 
     # Services
     llm-server
@@ -55,10 +56,6 @@
 
       # List services that you want to enable:
 
-      services.hardware.openrgb = {
-        enable = true;
-        package = pkgs.openrgb-with-all-plugins;
-      };
       programs.coolercontrol.enable = true;
       environment.systemPackages = with pkgs; [
         liquidctl
