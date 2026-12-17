@@ -171,6 +171,7 @@
       programs.nushell = {
         enable = true;
         configFile.source = ./config.nu;
+        loadSessionVariables = true;
       };
       programs.oh-my-posh = {
         enable = true;

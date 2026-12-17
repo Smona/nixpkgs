@@ -88,6 +88,9 @@
           programs.ssh = {
             enable = true;
             includes = [ "~/.ssh/config.local" ];
+            # All the default config values are already OpenSSH's built-in
+            # defaults, so there's nothing to keep.
+            enableDefaultConfig = false;
           };
 
           # Services

@@ -39,7 +39,6 @@
         # error: attribute 'linuxPackages_5_4_rt' missing
         # musnix.kernel.realtime = true;
 
-        services.pipewire.jack.enable = true;
         environment.systemPackages = with pkgs; [ qjackctl ];
       };
   };
