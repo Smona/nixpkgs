@@ -160,6 +160,7 @@
         }) (builtins.attrNames config.nix-homebrew.taps);
 
         casks = [
+          "reader" # Readwise Reader
           "caffeine"
           "chromium"
           "middleclick"
