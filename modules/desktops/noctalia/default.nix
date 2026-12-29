@@ -55,11 +55,11 @@
           "session"
         ];
         notificationsCommand = [
-          "noctalia-shell"
-          "ipc"
-          "call"
+          "noctalia"
+          "msg"
+          "panel-toggle"
+          "control-center"
           "notifications"
-          "toggleHistory"
         ];
         lockCommand = "noctalia msg session lock";
         keyBinds = [
@@ -67,11 +67,9 @@
             primaryMod = true;
             key = "s";
             command = [
-              "noctalia-shell"
-              "ipc"
-              "call"
-              "settings"
-              "toggle"
+              "noctalia"
+              "msg"
+              "settings-toggle"
             ];
           }
         ];
