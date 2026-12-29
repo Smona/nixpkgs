@@ -29,6 +29,17 @@
             "cobalt-ai.cachix.org-1:2c3JBnK1SS1AqZWgz+pus6h9453WOb7sBwEFSEOzXYI="
           ];
         };
+
+        # Ignore paseo.json in Cobalt repos only. core.excludesFile replaces the
+        # default global ignore file, so the Cobalt file includes the global ignores too.
+        programs.git.includes = [
+          {
+            condition = "hasconfig:remote.*.url:git@github.com:cobalt-robotics/**";
+            contents.core.excludesFile = "${config.xdg.configHome}/git/ignore-cobalt";
+          }
+        ];
+        xdg.configFile."git/ignore-cobalt".text =
+          lib.concatStringsSep "\n" (config.programs.git.ignores ++ [ "paseo.json" ]) + "\n";
       };
 
     darwin = { pkgs, ... }: {
