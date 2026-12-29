@@ -86,12 +86,15 @@
         (config.lib.nixGL.wrap vlc)
         xournalpp
         koreader
-        (calibre.overrideAttrs (
-          finalAttrs: prevAttrs: {
-            # TODO: this probably doesn't work, might just need to launch with ssl in nix shell
-            buildInputs = prevAttrs.buildInputs ++ [ openssl ];
-          }
-        ))
+        calibre
+        # TODO: bake in openssl in the desktop entry.
+        # the below doesn't work, and leads to long builds.
+        # currently launching with `nix-shell -p openssl calibre --run calibre`
+        # (calibre.overrideAttrs (
+        #   finalAttrs: prevAttrs: {
+        #     buildInputs = prevAttrs.buildInputs ++ [ openssl ];
+        #   }
+        # ))
       ];
 
       gtk.enable = true;
