@@ -223,6 +223,8 @@
       # Note that this is required on darwin, since it loads the nix-darwin environment in the default shell on macos.
       programs.zsh.enable = true;
 
+      services.tailscale.enable = true;
+
       time.timeZone = lib.mkDefault "America/Denver";
 
       # Bare minimum toolkit at the system level
@@ -333,8 +335,6 @@
 
           # Set the system timezone automatically
           services.automatic-timezoned.enable = true;
-
-          services.tailscale.enable = true;
         };
       };
   };
