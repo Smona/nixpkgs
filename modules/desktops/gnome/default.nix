@@ -63,7 +63,7 @@
             name = theme.gnome.shell;
           };
           "org/gnome/desktop/interface" = {
-            monospace-font-name = "MonoLisa Nerd Font 12";
+            monospace-font-name = "Maple Mono NF 12";
           };
           "org/gnome/settings-daemon/plugins/power" = {
             # Turn off automatic brightness adjustment

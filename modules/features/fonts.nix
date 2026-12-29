@@ -51,7 +51,7 @@
           vista-fonts
         ])
         ++ (with self.packages.${pkgs.stdenv.hostPlatform.system}; [
-          monolisa
+          # monolisa # no longer used; kept the package definition above for now
           maple-mono-patched
         ]);
     };
