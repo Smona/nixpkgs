@@ -21,12 +21,6 @@
           unzip $src -d $out/share/fonts/truetype
         '';
       };
-
-      packages.monolisa = pkgs.callPackage (builtins.fetchGit {
-        url = "https://gitlab.com/Smona/monolisa.git";
-        ref = "main";
-        rev = "537b8613fc850cf0c90bb240c3412bb30f1e7b44";
-      }) { };
     };
 
   den.aspects.fonts = {
@@ -51,7 +45,6 @@
           vista-fonts
         ])
         ++ (with self.packages.${pkgs.stdenv.hostPlatform.system}; [
-          # monolisa # no longer used; kept the package definition above for now
           maple-mono-patched
         ]);
     };
