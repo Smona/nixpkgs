@@ -72,6 +72,66 @@
               up in other cases as well.
             '';
           };
+
+          # Declared here (not in the wlroots aspect) because several
+          # aspects set these unconditionally; values are only consumed
+          # when a wlroots compositor is selected.
+          smona.wlroots = {
+            primaryMonitor = mkOption {
+              description = "Which monitor ID represents the 'primary' monitor.";
+              type = types.str;
+            };
+            execStart = mkOption {
+              description = "Extra commands to spawn once when the wlroots session starts.";
+              type = types.listOf types.str;
+              default = [ ];
+            };
+            execAlways = mkOption {
+              description = "Extra commands to spawn on every wlroots session reload.";
+              type = types.listOf types.str;
+              default = [ ];
+            };
+            sessionMenuCommand = mkOption {
+              description = "Command spawned by Mod+Shift+e to open the session menu.";
+              type = types.unique {
+                message = "smona.wlroots.sessionMenuCommand may only be set by one module.";
+              } (types.listOf types.str);
+              default = [ ];
+            };
+            notificationsCommand = mkOption {
+              description = "Command spawned by Mod+m to toggle the notifications panel.";
+              type = types.unique {
+                message = "smona.wlroots.notificationsCommand may only be set by one module.";
+              } (types.listOf types.str);
+              default = [ ];
+            };
+            lockCommand = mkOption {
+              description = "Shell-specific lock command, will run after 1password --lock.";
+              type = types.unique {
+                message = "smona.wlroots.lockCommand may only be set by one module.";
+              } types.str;
+              default = "";
+            };
+            screenOnCommand = mkOption {
+              description = "Shell-specific command to power monitors back on.";
+              type = types.unique {
+                message = "smona.wlroots.screenOnCommand may only be set by one module.";
+              } types.str;
+              default = "";
+            };
+            screenOffCommand = mkOption {
+              description = "Shell-specific command to power monitors off.";
+              type = types.unique {
+                message = "smona.wlroots.screenOffCommand may only be set by one module.";
+              } types.str;
+              default = "";
+            };
+            keyBinds = mkOption {
+              description = "Extra shell-specific keybindings to add to the wlroots session.";
+              type = types.listOf (types.attrsOf types.anything);
+              default = [ ];
+            };
+          };
         };
 
         config = {
