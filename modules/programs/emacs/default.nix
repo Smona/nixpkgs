@@ -1,4 +1,11 @@
 { self, inputs, ... }:
+let
+  # emacs-plus build options, read at formula install time.
+  # https://github.com/d12frosted/homebrew-emacs-plus#build-configuration
+  emacsPlusBuildConfig = ''
+    icon: modern-doom3
+  '';
+in
 {
   den.aspects.emacs.homeManager =
     {
@@ -111,16 +118,26 @@
     };
   };
 
+  # Same config at the default path, for imperative `brew reinstall`/`brew upgrade`.
+  den.aspects.emacs.hmDarwin = {
+    xdg.configFile."emacs-plus/build.yml".text = emacsPlusBuildConfig;
+  };
+
   # Emacs is installed from homebrew on Darwin.
   den.aspects.emacs.darwin =
-    { ... }:
+    { pkgs, ... }:
     let
       formulaName = "emacs-plus@31";
+      buildConfig = pkgs.writeText "emacs-plus-build.yml" emacsPlusBuildConfig;
     in
     {
       nix-homebrew.taps = {
         "d12frosted/homebrew-emacs-plus" = inputs.homebrew-emacs-plus;
       };
+
+      # Passed via env so it exists before `brew bundle` runs, which is earlier
+      # than home-manager writes ~/.config/emacs-plus/build.yml (see hmDarwin).
+      homebrew.onActivation.extraEnv.HOMEBREW_EMACS_PLUS_BUILD_CONFIG = "${buildConfig}";
 
       homebrew.brews = [
         "gcc" # Implicit dependency of emacs-plus --with-native-comp
@@ -129,7 +146,7 @@
           args = [
             "with-xwidgets"
             "with-imagemagick"
-            # "with-modern-doom3-icon"
+            # Icon is set via emacsPlusBuildConfig.
           ];
         }
         # Emacs dependencies that aren't getting referenced by emacs-plus
