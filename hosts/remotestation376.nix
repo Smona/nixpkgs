@@ -1,7 +1,10 @@
 { inputs, den, ... }:
 {
   den.homes.x86_64-linux."cobalt@remotestation376" = { };
+  # Described, not built: the home reads host schema fields (e.g. isGraphical)
+  # without den emitting a nixosConfiguration for this machine.
   den.hosts.x86_64-linux.remotestation376 = {
+    class = "external";
     desktop.compositor = "gnome";
   };
 
