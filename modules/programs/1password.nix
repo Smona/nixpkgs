@@ -56,9 +56,9 @@
 
     hmDarwin = {
       # Set up the 1password SSH agent
-      programs.ssh.extraConfig = ''
-        IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-      '';
+      programs.ssh.settings."*" = {
+        IdentityAgent = ''"~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"'';
+      };
     };
 
     nixos = { user, ... }: {
