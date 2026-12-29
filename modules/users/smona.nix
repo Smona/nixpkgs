@@ -332,6 +332,8 @@
 
           # Set the system timezone automatically
           services.automatic-timezoned.enable = true;
+
+          services.tailscale.enable = true;
         };
       };
   };
