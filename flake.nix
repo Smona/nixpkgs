@@ -34,6 +34,10 @@
     catppuccin.inputs.nixpkgs.follows = "nixpkgs";
 
     vicinae.url = "github:vicinaehq/vicinae";
+    paseo = {
+      url = "github:getpaseo/paseo";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     den.url = "github:denful/den";
 
     # nixos-cosmic.url = "github:lilyinstarlight/nixos-cosmic";

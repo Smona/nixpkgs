@@ -21,7 +21,11 @@
   # TODO: Currently unsupported on Darwin because bubblewrap doesn't
   # work there, and our sandboxing mechanism requires it.
   den.aspects.pi.hmLinux =
-    { pkgs, config, ... }:
+    {
+      pkgs,
+      config,
+      ...
+    }:
     let
       # TODO: install extensions declaratively
       pi-with-extensions = (
@@ -42,6 +46,7 @@
       );
 
       # Hardened sandbox to restrict pi agent to what it needs
+      # can't use tmpfs for /tmp because that's how paseo injects extensions
       # TODO: install command-filtering extension to ask for sudo and other harmful commands
       safe-pi = pkgs.writeShellApplication {
         name = "pi";
@@ -72,6 +77,31 @@
               [ -n "$val" ] && nix_env_args+=(--setenv "$v" "$val")
           done
 
+          # Expose git metadata for linked worktrees, where .git is a
+          # file pointing outside $HERE (e.g. Paseo worktrees under
+          # ~/.paseo/worktrees). Bind the worktree-specific gitdir and
+          # the shared commondir read-write so status/commit/push work.
+          # Note: commondir/objects is shared by design across worktrees;
+          # other worktrees' checkouts, indexes and HEADs stay unbound.
+          # No-op for plain checkouts / non-repos.
+          extra_binds=()
+          if [ -f "$HERE/.git" ]; then
+              gitdir="$(sed -n 's/^gitdir: *//p' "$HERE/.git" | head -1)"
+              case "$gitdir" in /*) ;; *) gitdir="$HERE/$gitdir" ;; esac
+              gitdir="$(realpath -m "$gitdir")"
+              if [ -d "$gitdir" ]; then
+                  extra_binds+=(--bind "$gitdir" "$gitdir")
+                  if [ -f "$gitdir/commondir" ]; then
+                      common="$(sed -n '1p' "$gitdir/commondir")"
+                      case "$common" in /*) ;; *) common="$gitdir/$common" ;; esac
+                      common="$(realpath -m "$common")"
+                      [ -d "$common" ] && [ "$common" != "$gitdir" ] \
+                          && extra_binds+=(--bind "$common" "$common")
+                  fi
+              fi
+          fi
+
+
           echo "Entering sandbox for $HERE"
           exec bwrap \
               --ro-bind /usr /usr \
@@ -82,9 +112,14 @@
               --ro-bind /run /run \
               --proc /proc \
               --dev /dev \
-              --tmpfs /tmp \
-              --bind "$HOME/.pi" "$HOME/.pi" \
+              --bind /tmp /tmp \
+              --bind "${config.home.homeDirectory}/.pi" "${config.home.homeDirectory}/.pi" \
+              --ro-bind-try "${config.home.homeDirectory}/.agents/skills" "${config.home.homeDirectory}/.agents/skills" \
               --bind "$HERE" "$HERE" \
+              --ro-bind-try "$HOME/.gitconfig" "$HOME/.gitconfig" \
+              --ro-bind-try "$HOME/.config/git/config" "$HOME/.config/git/config" \
+              --ro-bind-try "$HOME/.gitconfig.local" "$HOME/.gitconfig.local" \
+              "''${extra_binds[@]}" \
               --chdir "$HERE" \
               --unshare-all --share-net \
               --new-session \

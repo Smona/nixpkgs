@@ -417,6 +417,26 @@
         "type": "github"
       }
     },
+    "paseo": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798523388,
+        "narHash": "sha256-pm6UvAOxPhnhmE5BKmC5vS2oYBT4vAMellqsBV6JPiE=",
+        "owner": "getpaseo",
+        "repo": "paseo",
+        "rev": "21afe5ffef58ea568c8fc269b646c3436b151c3e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "getpaseo",
+        "repo": "paseo",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "catppuccin": "catppuccin",
@@ -435,6 +455,7 @@
         "nixGL": "nixGL",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
+        "paseo": "paseo",
         "vicinae": "vicinae",
         "wayland-pipewire-idle-inhibit": "wayland-pipewire-idle-inhibit"
       }

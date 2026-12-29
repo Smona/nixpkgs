@@ -20,6 +20,7 @@
         emacs
         tmux
         pi
+        paseo
         nix
 
         # Terminal themes (tmux, oh-my-posh, btop, ...) need this on
