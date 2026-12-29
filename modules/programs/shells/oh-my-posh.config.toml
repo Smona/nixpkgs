@@ -38,14 +38,14 @@ type = "prompt"
     [[blocks.segments]]
     type = "os"
     template = " {{.Icon}} "
-    foreground = "p:os"
+    foreground = "p:foreground"
     background = "p:surface"
     style = "diamond"
     leading_diamond = ""
 
     [[blocks.segments]]
     type = "session"
-    template = "{{ .UserName }}<p:os>@</>{{ .HostName }}"
+    template = "{{ .UserName }}<p:foreground>@</>{{ .HostName }}"
     foreground = "p:blue"
     background = "p:surface"
     style = "powerline"
@@ -58,7 +58,7 @@ type = "prompt"
     [[blocks.segments]]
     type = "path"
     template = "{{ .Path }}"
-    foreground = "p:pink"
+    foreground = "p:lightMagenta"
     background = "p:surface"
     style = "powerline"
     powerline_symbol = ""
@@ -74,8 +74,8 @@ type = "prompt"
 
     [[blocks.segments]]
     type = "git"
-    template = "<p:os>on</> {{ if .UpstreamIcon }}{{ .UpstreamIcon }} {{ end}}{{ .HEAD }} {{ .Working.String }}{{ if gt .StashCount 0 }} {{ end }} "
-    foreground = "p:lavender"
+    template = "<p:foreground>on</> {{ if .UpstreamIcon }}{{ .UpstreamIcon }} {{ end}}{{ .HEAD }} {{ .Working.String }}{{ if gt .StashCount 0 }} {{ end }} "
+    foreground = "p:lightBlue"
     background = "p:surface"
     style = "powerline"
     powerline_symbol = ""
@@ -95,7 +95,7 @@ type = "prompt"
     [[blocks.segments]]
     type = "nix-shell"
     template = '{{ if eq .Type "pure" }}{{ end }} '
-    foreground = "p:sapphire"
+    foreground = "p:cyan"
     background = "p:surface"
     style = "powerline"
     powerline_symbol = ""
@@ -119,12 +119,12 @@ type = "prompt"
     [[blocks.segments]]
     type = "rust"
     template = "  {{ .Full }}{{ if .Prerelease }} {{ .Prerelease }} {{ end }} "
-    foreground = "p:peach"
+    foreground = "p:lightYellow"
 
     [[blocks.segments]]
     type = "terraform"
     template = "  {{.WorkspaceName}}{{.Version}} "
-    foreground = "p:mauve"
+    foreground = "p:magenta"
 
         [blocks.segments.properties]
         # TODO: doesn't seem to be working, at least with local execution
@@ -138,7 +138,7 @@ type = "prompt"
     [[blocks.segments]]
     type = "aws"
     template = "  {{.Profile}}{{if .Region}}@{{.Region}}{{end}}"
-    foreground = "p:maroon"
+    foreground = "p:lightRed"
 
         [blocks.segments.properties]
         display_default = false
@@ -153,21 +153,3 @@ type = "prompt"
     foreground = "p:red"
     foreground_templates = ["{{ if eq .Code 0 }}p:green{{ end }}"]
     template = ""
-
-# Catppuccin Mocha
-[palette]
-os = "#ACB0BE"
-closer = "p:os"
-pink = "#F5C2E7"
-lavender = "#B4BEFE"
-blue = "#89B4FA"
-green = "#a6e3a1"
-red = "#f38ba8"
-sky = "#89dceb"
-sapphire = "#74c7ec"
-mauve = "#cba6f7"
-maroon = "#eba0ac"
-peach = "#fab387"
-yellow = "#f9e2af"
-
-surface = "#313244"

@@ -1,6 +1,7 @@
 { den, ... }:
 {
   den.aspects.shells.includes = [
+    den.aspects.oh-my-posh
     (den.batteries.unfree [ "pridecat" ])
   ];
 
@@ -173,11 +174,6 @@
         configFile.source = ./config.nu;
         loadSessionVariables = true;
       };
-      programs.oh-my-posh = {
-        enable = true;
-        settings = builtins.fromTOML (builtins.readFile ./oh-my-posh.config.toml);
-      };
-
       programs.zsh = {
         enable = true;
         # Use XDG config dir for zsh dotfiles

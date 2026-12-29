@@ -22,6 +22,10 @@
         pi
         nix
 
+        # Terminal themes (tmux, oh-my-posh, btop, ...) need this on
+        # non-graphical systems too.
+        catppuccin
+
         # peripherals
         keychron
         zsa
@@ -29,7 +33,6 @@
         embedded-dev
       ]
       ++ (lib.lists.optionals host.isGraphical [
-        catppuccin
         fonts
         gaming
         desktop
