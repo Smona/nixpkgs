@@ -120,6 +120,19 @@
                           top_k = 64;
                         };
                       };
+                      # Meta's recommended sampling settings for Muse Glimmer
+                      # (https://unsloth.ai/docs/models/muse-glimmer#recommended-settings).
+                      glimmerFilters = {
+                        setParams = {
+                          temperature = 1.0;
+                          top_p = 0.95;
+                          top_k = 64;
+                        };
+                      };
+                      # Muse Glimmer's DFlash-2 drafter. --spec-type draft-dflash makes
+                      # llama.cpp download the dflash- sidecar from the same HF repo.
+                      # n-max is unsloth's recommendation.
+                      dflashArgs = "--spec-type draft-dflash --spec-draft-n-max 7";
                       qwenFilters =
                         {
                           thinkingTemp ? 0.6,
@@ -161,6 +174,12 @@
                       };
                       "Cydonia-24B-v4.3" = {
                         cmd = "${llama-cpp-with-repo} TheDrummer/Cydonia-24B-v4.3-GGUF:Q6_K --ctx-size 36000 ${nonMtpArgs} ${denseArgs}";
+                      };
+                      # Dense vision model; --no-mmproj drops the vision projector to free
+                      # VRAM for context (remove it if you want image/video input).
+                      "Muse-Glimmer-1.5-30B" = {
+                        cmd = "${llama-cpp-with-repo} unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q5_K_M --no-mmproj --ctx-size 262144 ${dflashArgs} ${denseArgs}";
+                        filters = glimmerFilters;
                       };
                       # Q5_K_S runs super fast, but writing quality is significantly degraded compared to the XL.
                       # it seems XL variants can really be much better.

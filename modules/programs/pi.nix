@@ -141,6 +141,17 @@
                   }
                 },
                 {
+                  "id": "Muse-Glimmer-1.5-30B",
+                  "name": "Muse Glimmer 1.5",
+                  "reasoning": true,
+                  "contextWindow": 262144,
+                  "thinkingLevelMap": {
+                    "minimal": null,
+                    "xhigh": "xhigh",
+                    "off": "none"
+                  }
+                },
+                {
                   "id": "gemma-4-26B-A4B-it",
                   "name": "Gemma 4",
                   "reasoning": true,
