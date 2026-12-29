@@ -15,6 +15,9 @@
 ;;   :after agent-shell)
 (use-package! agent-shell
   :after acp
+  :hook
+    ;; Fixes an emacs crash when using agent-shell!
+    (agent-shell-viewport-view-mode . (lambda () (emojify-mode -1)))
   :config
   ;; Set default agent (skip selection menu)
   ;; (setq agent-shell-preferred-agent-config (agent-shell-anthropic-make-claude-code-config))
