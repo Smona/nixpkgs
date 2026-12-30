@@ -98,6 +98,11 @@
 ;; Presentations
 (package! org-present)
 (package! visual-fill-column)
+;; jsonian: JSON major mode (replaces json-mode, see config.el)
+;; https://github.com/iwahbe/jsonian
+(package! jsonian :recipe (:host github :repo "iwahbe/jsonian"))
+(package! json-mode :disable t)
+
 ;; claude code workflow
 (package! shell-maker)
 (package! acp)

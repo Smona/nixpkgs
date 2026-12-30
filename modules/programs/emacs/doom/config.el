@@ -204,8 +204,13 @@
 (after! vterm
   (setq vterm-timer-delay 0.03))
 
-;; Always use indentation of 2 for JSON
-(add-hook! 'json-mode-hook (setq-local js-indent-level 2))
+;; jsonian: https://github.com/iwahbe/jsonian
+;; Indentation is left to jsonian's default (infer from file, fall back to 4).
+(after! (jsonian flycheck) (jsonian-enable-flycheck))
+(after! (jsonian so-long) (jsonian-no-so-long-mode))
+
+;; NOTE: .jsonc syntax highlighting in magit diffs is handled via
+;; delta's `default-language' in programs.delta (modules/programs/git.nix).
 
 (after! magit
   (add-hook 'magit-mode-hook (lambda () (magit-delta-mode +1)))
