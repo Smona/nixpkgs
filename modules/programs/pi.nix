@@ -136,6 +136,44 @@
       };
     in
     {
+      # pi-rtk-optimizer config (npm package in ~/.pi/agent/settings.json).
+      # showRewriteNotifications: false keeps the RTK rewrite notice hidden
+      # while still rewriting bash commands via rtk. Changes made via the
+      # extension's /rtk modal replace this symlink with a local file;
+      # edit this instead so they survive a rebuild.
+      home.file.".pi/agent/extensions/pi-rtk-optimizer/config.json".text = ''
+        {
+          "enabled": true,
+          "mode": "rewrite",
+          "guardWhenRtkMissing": true,
+          "showRewriteNotifications": false,
+          "outputCompaction": {
+            "enabled": true,
+            "stripAnsi": true,
+            "readCompaction": {
+              "enabled": false
+            },
+            "truncate": {
+              "enabled": true,
+              "maxChars": 12000
+            },
+            "sourceCodeFilteringEnabled": false,
+            "preserveExactSkillReads": false,
+            "sourceCodeFiltering": "none",
+            "smartTruncate": {
+              "enabled": false,
+              "maxLines": 220
+            },
+            "aggregateTestOutput": true,
+            "filterBuildOutput": true,
+            "compactGitOutput": true,
+            "aggregateLinterOutput": true,
+            "groupSearchOutput": true,
+            "trackSavings": true
+          }
+        }
+      '';
+
       home.packages = [
         safe-pi
         self.packages.${pkgs.stdenv.hostPlatform.system}.pi-acp
