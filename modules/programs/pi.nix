@@ -82,38 +82,7 @@
       # while still rewriting bash commands via rtk. Changes made via the
       # extension's /rtk modal replace this symlink with a local file;
       # edit this instead so they survive a rebuild.
-      home.file.".pi/agent/extensions/pi-rtk-optimizer/config.json".text = ''
-        {
-          "enabled": true,
-          "mode": "rewrite",
-          "guardWhenRtkMissing": true,
-          "showRewriteNotifications": false,
-          "outputCompaction": {
-            "enabled": true,
-            "stripAnsi": true,
-            "readCompaction": {
-              "enabled": false
-            },
-            "truncate": {
-              "enabled": true,
-              "maxChars": 12000
-            },
-            "sourceCodeFilteringEnabled": false,
-            "preserveExactSkillReads": false,
-            "sourceCodeFiltering": "none",
-            "smartTruncate": {
-              "enabled": false,
-              "maxLines": 220
-            },
-            "aggregateTestOutput": true,
-            "filterBuildOutput": true,
-            "compactGitOutput": true,
-            "aggregateLinterOutput": true,
-            "groupSearchOutput": true,
-            "trackSavings": true
-          }
-        }
-      '';
+      home.file.".pi/agent/extensions/pi-rtk-optimizer/config.json".source = ./pi/pi-rtk-optimizer.json;
 
       home.packages = [
         safe-pi
@@ -127,65 +96,6 @@
       home.file.".config/nono/profiles/pi.jsonc".source = ./pi/pi.jsonc;
 
       # TODO: explain the sandbox the agent is running in to it in the system prompt.
-      home.file.".pi/agent/models.json".text = ''
-        {
-          "providers": {
-            "llamacpp": {
-              "api": "openai-completions",
-              "baseUrl": "http://192.168.0.25:57680/v1",
-              "apiKey": "none",
-              "models": [
-                {
-                  "id": "Qwen3.6-35B-A3B",
-                  "name": "Qwen3.6",
-                  "reasoning": true,
-                  "contextWindow": 85000
-                },
-                {
-                  "id": "Qwen3.6-27B",
-                  "name": "Qwen3.6 Dense",
-                  "reasoning": true,
-                  "contextWindow": 70000
-                },
-                {
-                  "id": "Qwen3.8-27B",
-                  "name": "Qwen3.8 Dense",
-                  "reasoning": true,
-                  "contextWindow": 100000,
-                  "thinkingLevelMap": {
-                    "minimal": null,
-                    "high": null,
-                    "xhigh": "xhigh",
-                    "off": "none"
-                  }
-                },
-                {
-                  "id": "Muse-Glimmer-1.5-30B",
-                  "name": "Muse Glimmer 1.5",
-                  "reasoning": true,
-                  "contextWindow": 240000,
-                  "thinkingLevelMap": {
-                    "minimal": null,
-                    "xhigh": "xhigh",
-                    "off": "none"
-                  }
-                },
-                {
-                  "id": "gemma-4-26B-A4B-it",
-                  "name": "Gemma 4",
-                  "reasoning": true,
-                  "contextWindow": 64000
-                },
-                {
-                  "id": "gemma-4-31b",
-                  "name": "Gemma 4 31b",
-                  "reasoning": true,
-                  "contextWindow": 60000
-                }
-              ]
-            }
-          }
-        }
-      '';
+      home.file.".pi/agent/models.json".source = ./pi/models.json;
     };
 }

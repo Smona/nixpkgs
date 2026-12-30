@@ -1,0 +1,58 @@
+{
+  "providers": {
+    "llamacpp": {
+      "api": "openai-completions",
+      "baseUrl": "http://192.168.0.25:57680/v1",
+      "apiKey": "none",
+      "models": [
+        {
+          "id": "Qwen3.6-35B-A3B",
+          "name": "Qwen3.6",
+          "reasoning": true,
+          "contextWindow": 85000
+        },
+        {
+          "id": "Qwen3.6-27B",
+          "name": "Qwen3.6 Dense",
+          "reasoning": true,
+          "contextWindow": 70000
+        },
+        {
+          "id": "Qwen3.8-27B",
+          "name": "Qwen3.8 Dense",
+          "reasoning": true,
+          "contextWindow": 100000,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "high": null,
+            "xhigh": "xhigh",
+            "off": "none"
+          }
+        },
+        {
+          "id": "Muse-Glimmer-1.5-30B",
+          "name": "Muse Glimmer 1.5",
+          "reasoning": true,
+          "contextWindow": 240000,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "xhigh": "xhigh",
+            "off": "none"
+          }
+        },
+        {
+          "id": "gemma-4-26B-A4B-it",
+          "name": "Gemma 4",
+          "reasoning": true,
+          "contextWindow": 64000
+        },
+        {
+          "id": "gemma-4-31b",
+          "name": "Gemma 4 31b",
+          "reasoning": true,
+          "contextWindow": 60000
+        }
+      ]
+    }
+  }
+}
