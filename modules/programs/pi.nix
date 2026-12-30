@@ -1,4 +1,11 @@
 # Configuration for the Pi coding agent harness
+#
+# Sandboxed with nono (Landlock on Linux, Seatbelt on macOS) via a
+# nix-managed user profile at ~/.config/nono/profiles/pi.jsonc, rather
+# than the nolabs-ai/pi registry pack: `nono pull` is imperative, while
+# this stays declarative and auditable. The profile borrows the pack's
+# group choices (nix_runtime, git_config, runtimes) but adds network
+# restriction, which the pack leaves unrestricted.
 
 { self, ... }:
 {
@@ -18,15 +25,22 @@
   # };
 
   # TODO: add keybind for vterm-send-escape in vterm buffers
-  # TODO: Currently unsupported on Darwin because bubblewrap doesn't
-  # work there, and our sandboxing mechanism requires it.
-  den.aspects.pi.hmLinux =
+  den.aspects.pi.homeManager =
     {
       pkgs,
       config,
       ...
     }:
     let
+      # The nolabs-ai/pi pack's extension + skill, from the pinned
+      # packages/nono-packs fetch (the nixpkgs `nono` store path
+      # contains only the binary/completions/FFI lib — packs are a
+      # separate repo, and `nono pull` is imperative). Installed as
+      # plain files: pi auto-discovers ~/.pi/agent/extensions/ and
+      # ~/.pi/agent/skills/. (~/.agents/skills is a read-only Paseo
+      # mount, not writable by home-manager.)
+      nono-packs-src = self.packages.${pkgs.stdenv.hostPlatform.system}.nono-packs;
+
       # TODO: install extensions declaratively
       pi-with-extensions = (
         pkgs.symlinkJoin {
@@ -45,97 +59,24 @@
         }
       );
 
-      # Hardened sandbox to restrict pi agent to what it needs
-      # can't use tmpfs for /tmp because that's how paseo injects extensions
-      # TODO: install command-filtering extension to ask for sudo and other harmful commands
+      # Thin wrapper around nono: cwd guard + git-worktree gitdir
+      # detection, then hand off to the `pi` nono profile. The profile
+      # itself carries the filesystem grants, env allowlist, and
+      # network policy (see home.file below).
       safe-pi = pkgs.writeShellApplication {
         name = "pi";
-        runtimeInputs = with pkgs; [
-          bubblewrap
-          util-linux
-        ];
-        text = ''
-          HERE="$(realpath .)"
-          if [ "$HERE" = "/" ] || [ "$HERE" = "$HOME" ]; then
-              echo "refusing to sandbox $HERE (too broad)"; exit 1
-          fi
-
-          # Forward env vars typically set by `nix develop` / `nix-shell`
-          # so toolchains and build flags survive --clearenv.
-          forward=(
-            IN_NIX_SHELL
-            NIX_PATH NIX_STORE NIX_BUILD_TOP NIX_BUILD_CORES
-            NIX_CFLAGS_COMPILE NIX_LDFLAGS
-            PKG_CONFIG_PATH CMAKE_PREFIX_PATH
-            LD_LIBRARY_PATH LIBRARY_PATH
-            XDG_DATA_DIRS LOCALE_ARCHIVE SOURCE_DATE_EPOCH
-            CC CXX LD CFLAGS CXXFLAGS LDFLAGS
-          )
-          nix_env_args=()
-          for v in "''${forward[@]}"; do
-              val="''${!v:-}"
-              [ -n "$val" ] && nix_env_args+=(--setenv "$v" "$val")
-          done
-
-          # Expose git metadata for linked worktrees, where .git is a
-          # file pointing outside $HERE (e.g. Paseo worktrees under
-          # ~/.paseo/worktrees). Bind the worktree-specific gitdir and
-          # the shared commondir read-write so status/commit/push work.
-          # Note: commondir/objects is shared by design across worktrees;
-          # other worktrees' checkouts, indexes and HEADs stay unbound.
-          # No-op for plain checkouts / non-repos.
-          extra_binds=()
-          if [ -f "$HERE/.git" ]; then
-              gitdir="$(sed -n 's/^gitdir: *//p' "$HERE/.git" | head -1)"
-              case "$gitdir" in /*) ;; *) gitdir="$HERE/$gitdir" ;; esac
-              gitdir="$(realpath -m "$gitdir")"
-              if [ -d "$gitdir" ]; then
-                  extra_binds+=(--bind "$gitdir" "$gitdir")
-                  if [ -f "$gitdir/commondir" ]; then
-                      common="$(sed -n '1p' "$gitdir/commondir")"
-                      case "$common" in /*) ;; *) common="$gitdir/$common" ;; esac
-                      common="$(realpath -m "$common")"
-                      [ -d "$common" ] && [ "$common" != "$gitdir" ] \
-                          && extra_binds+=(--bind "$common" "$common")
-                  fi
-              fi
-          fi
-
-
-          echo "Entering sandbox for $HERE"
-          exec bwrap \
-              --ro-bind /usr /usr \
-              --ro-bind /bin /bin --ro-bind-try /sbin /sbin \
-              --ro-bind /lib /lib --ro-bind /lib64 /lib64 \
-              --ro-bind /etc /etc \
-              --ro-bind-try /nix /nix \
-              --ro-bind /run /run \
-              --proc /proc \
-              --dev /dev \
-              --bind /tmp /tmp \
-              --bind "${config.home.homeDirectory}/.pi" "${config.home.homeDirectory}/.pi" \
-              --ro-bind-try "${config.home.homeDirectory}/.agents/skills" "${config.home.homeDirectory}/.agents/skills" \
-              --bind "$HERE" "$HERE" \
-              --ro-bind-try "$HOME/.gitconfig" "$HOME/.gitconfig" \
-              --ro-bind-try "$HOME/.config/git/config" "$HOME/.config/git/config" \
-              --ro-bind-try "$HOME/.gitconfig.local" "$HOME/.gitconfig.local" \
-              "''${extra_binds[@]}" \
-              --chdir "$HERE" \
-              --unshare-all --share-net \
-              --new-session \
-              --die-with-parent \
-              --cap-drop ALL \
-              --clearenv \
-              --setenv HOME "$HOME" \
-              --setenv PATH "$PATH" \
-              --setenv TERM "$TERM" \
-              --setenv PS1 "sandbox\$ " \
-              "''${nix_env_args[@]}" \
-            ${pi-with-extensions}/bin/pi "$@"
-        '';
+        runtimeInputs = [ pkgs.nono ];
+        text = builtins.replaceStrings [ "@PI@" ] [ "${pi-with-extensions}/bin/pi" ] (
+          builtins.readFile ./pi/safe-pi.sh
+        );
       };
     in
     {
+      home.file.".pi/agent/extensions/nono-sandbox.ts".source =
+        "${nono-packs-src}/pi/extensions/nono-sandbox.ts";
+
+      home.file.".pi/agent/skills/nono-sandbox".source = "${nono-packs-src}/pi/skills/nono-sandbox";
+
       # pi-rtk-optimizer config (npm package in ~/.pi/agent/settings.json).
       # showRewriteNotifications: false keeps the RTK rewrite notice hidden
       # while still rewriting bash commands via rtk. Changes made via the
@@ -179,6 +120,11 @@
         self.packages.${pkgs.stdenv.hostPlatform.system}.pi-acp
         pkgs.rtk # for pi-rtk-optimizer, reduces tokens from bash commands
       ];
+
+      # User-level nono profile for pi (policy itself in
+      # pi/pi.jsonc). The wrapper adds per-run grants on top
+      # (worktree gitdirs, Paseo bridge port).
+      home.file.".config/nono/profiles/pi.jsonc".source = ./pi/pi.jsonc;
 
       # TODO: explain the sandbox the agent is running in to it in the system prompt.
       home.file.".pi/agent/models.json".text = ''

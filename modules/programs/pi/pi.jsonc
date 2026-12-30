@@ -1,0 +1,106 @@
+// Sandboxed pi coding agent (nix-managed). Extends `default`
+// (deny_credentials, dangerous_commands, system paths, ...),
+// then adds pi's runtime needs.
+{
+  "extends": "default",
+  "meta": {
+    "name": "pi",
+    "description": "Sandboxed pi coding agent (nix-managed)",
+  },
+  // Runtime groups borrowed from the nolabs-ai/pi pack, plus
+  // platform-specific sysfs / user caches.
+  "groups": {
+    "include": [
+      "node_runtime",
+      "rust_runtime",
+      "python_runtime",
+      "nix_runtime",
+      "git_config",
+      { "name": "linux_sysfs_read", "when": "linux" },
+      { "name": "user_caches_linux", "when": "linux" },
+      { "name": "user_caches_macos", "when": "macos" },
+    ]
+  },
+  "workdir": { "access": "readwrite" },
+  "filesystem": {
+    "allow": [
+      "$HOME/.pi", // pi state, extensions, skills
+      "/tmp" // daemon-generated extension / mcp-config files live here
+    ],
+    "read": [
+      "$HOME/.agents/skills", // upstream Paseo skills
+      "$HOME/.paseo", // daemon socket / config for the `paseo` CLI
+      "$HOME/.claude"
+    ],
+    "read_file": [
+      "$HOME/.gitconfig.local",
+    ]
+  },
+  "environment": {
+    "allow_vars": [
+      "PATH",
+      "HOME",
+      "TERM",
+      // Paseo agent identity, set by the daemon: parentage
+      // attribution, default workspace, and agent cwd for
+      // `paseo` CLI calls from inside the sandbox.
+      "PASEO_AGENT_ID",
+      "PASEO_AGENT_CWD",
+      "PASEO_WORKSPACE_ID",
+      // Nix / build environment, inherited from the host shell.
+      "IN_NIX_SHELL",
+      "NIX_PATH",
+      "NIX_STORE",
+      "NIX_BUILD_TOP",
+      "NIX_BUILD_CORES",
+      "NIX_CFLAGS_COMPILE",
+      "NIX_LDFLAGS",
+      "PKG_CONFIG_PATH",
+      "CMAKE_PREFIX_PATH",
+      "LD_LIBRARY_PATH",
+      "LIBRARY_PATH",
+      "XDG_DATA_DIRS",
+      "LOCALE_ARCHIVE",
+      "SOURCE_DATE_EPOCH",
+      "CC",
+      "CXX",
+      "LD",
+      "CFLAGS",
+      "CXXFLAGS",
+      "LDFLAGS"
+    ],
+    "set_vars": {
+      "PS1": "sandbox\\$ " // mark sandboxed shells in the prompt
+    },
+  },
+  // Outbound network goes through nono's proxy, restricted to
+  // dev-tooling hosts. Localhost is bypassed by NO_PROXY, so
+  // the Paseo tool bridge is granted per-run by the wrapper
+  // (--allow-connect-port), not here. The groups above are
+  // filesystem-only in nono 0.83, so none of these duplicate
+  // group grants. Matching is exact-host, not suffix, so
+  // subdomains (api.github.com, objects.githubusercontent.com, ...)
+  // need their own entries.
+  "network": {
+    "block": false,
+    "allow_domain": [
+      "registry.npmjs.org",
+      "registry.yarnpkg.com",
+      "github.com",
+      "api.github.com",
+      "objects.githubusercontent.com",
+      "codeload.github.com",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "crates.io",
+      "static.crates.io",
+      "index.crates.io",
+      "proxy.golang.org",
+      "sum.golang.org",
+      // Local llamacpp server as a bare IP literal: the proxy
+      // forwards it as plain HTTP (credential routes would
+      // reject it: HTTPS-only except loopback).
+      "192.168.0.25",
+    ]
+  },
+}
