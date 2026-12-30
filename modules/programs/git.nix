@@ -87,6 +87,15 @@
         options = {
           features = lib.mkForce "side-by-side decorations catppuccin-${config.catppuccin.flavor}";
           hyperlinks = true;
+          # HACK: delta's JSON syntax definition doesn't list the .jsonc
+          # extension, so .jsonc diffs fall back to plain text. The proper
+          # fix would be a custom bat syntax mapping jsonc -> JSON (delta
+          # reuses bat's syntax assets), but that needs a `bat cache
+          # --build` step on every change and a bat version that tracks
+          # delta's. Use JSON as the fallback language for files delta
+          # can't identify; known languages are unaffected. Applies to
+          # both terminal git and magit-delta (same delta config).
+          default-language = "JSON";
         };
       };
     };
