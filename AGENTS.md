@@ -3,10 +3,6 @@
 In general, respond concisely and avoid overly detailed summaries.
 
 ## Developing
-- When you need to search or view documentation on nix, nixpkgs, nixos options, home-manager options, or nix-darwin options, or other context related to updating the nix configuration, use the `mcp-nixos` tool.
-    - When searching for NixOS options, use `action=search` with `type=options` and `source=nixos`.
-    - Do NOT use `action=options` with `source=nixos`, it will error.
-    - For home-manager/darwin/nixvim options browsing, use `action=options` with the respective source.
 - When packaging software in nix derivations, do not try to figure out the hashes yourself. Just start with `""` and try building so it will print the correct one.
 - Always move files with `git mv` rather than creating & deleting.
 

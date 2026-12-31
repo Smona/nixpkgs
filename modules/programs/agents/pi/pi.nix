@@ -81,10 +81,42 @@
         safe-pi
         self.packages.${pkgs.stdenv.hostPlatform.system}.pi-acp
         pkgs.rtk # for pi-rtk-optimizer, reduces tokens from bash commands
+        pkgs.mcp-nixos # MCP server behind ~/.pi/agent/mcp.json
       ];
 
       home.file = {
         ".pi/agent/models.json".source = ./models.json;
+
+        # MCP servers for pi's built-in MCP support (see pi docs
+        # mcp.md). mcp-nixos from nixpkgs, not `uvx mcp-nixos`:
+        # pinned, offline, and its absolute path survives the
+        # nono sandbox's filtered PATH. Stdio is the server's
+        # default transport. `deferred` exposure: tools are
+        # not declared until tool_search loads a match, so
+        # they cost nothing on prompts that don't need nix
+        # docs. The pi nono profile grants the upstreams
+        # it queries (nono-profile-pi.jsonc).
+        ".pi/agent/mcp.json".source = pkgs.writeText "pi-mcp.json" (
+          builtins.toJSON {
+            mcpServers.nixos = {
+              type = "stdio";
+              command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
+              args = [ ];
+              exposure = "deferred";
+              description = "Search NixOS, Home Manager, nix-darwin, nixvim, package and flake documentation and options.";
+            };
+          }
+        );
+
+        # Static system-prompt addition (not an AGENTS.md
+        # context file): nudges the model to discover the
+        # deferred `nixos` MCP tools via tool_search instead
+        # of answering nix questions from memory. Static, so
+        # unlike `direct` tool declarations it does not bust
+        # the provider's prompt cache when the server
+        # connects. Project .pi/APPEND_SYSTEM.md would take
+        # precedence over this.
+        ".pi/agent/APPEND_SYSTEM.md".source = ./APPEND_SYSTEM.md;
 
         # Pi-specific nono profile, extending the agent-agnostic
         # base installed by the nono aspect (see ../nono/nono-profile-agents.jsonc).

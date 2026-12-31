@@ -19,6 +19,20 @@
       // forwards it as plain HTTP (credential routes would
       // reject it: HTTPS-only except loopback).
       "192.168.0.25",
+      // Upstreams queried by the mcp-nixos stdio server
+      // (~/.pi/agent/mcp.json). github.com / api.github.com
+      // are already granted by the agents base profile.
+      "search.nixos.org",
+      "nix-community.github.io",
+      "nix-darwin.github.io",
+      "nvf.notashelf.dev",
+      "api.flakehub.com",
+      "flakehub.com",
+      "wiki.nixos.org",
+      "nix.dev",
+      "noogle.dev",
+      "search.devbox.sh",
+      "cache.nixos.org",
     ]
   },
 }
