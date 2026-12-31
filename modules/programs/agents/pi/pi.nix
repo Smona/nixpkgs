@@ -99,7 +99,6 @@
       # base installed by the nono aspect (see ../nono/nono-profile-agents.jsonc).
       home.file.".config/nono/profiles/pi.jsonc".source = ./nono-profile-pi.jsonc;
 
-      # TODO: explain the sandbox the agent is running in to it in the system prompt.
       home.file.".pi/agent/models.json".source = ./models.json;
     };
 }
