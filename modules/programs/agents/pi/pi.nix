@@ -77,28 +77,29 @@
       };
     in
     {
-      home.file.".pi/agent/extensions/nono-sandbox.ts".source =
-        "${nono-packs-src}/pi/extensions/nono-sandbox.ts";
-
-      home.file.".pi/agent/skills/nono-sandbox".source = "${nono-packs-src}/pi/skills/nono-sandbox";
-
-      # pi-rtk-optimizer config (npm package in ~/.pi/agent/settings.json).
-      # showRewriteNotifications: false keeps the RTK rewrite notice hidden
-      # while still rewriting bash commands via rtk. Changes made via the
-      # extension's /rtk modal replace this symlink with a local file;
-      # edit this instead so they survive a rebuild.
-      home.file.".pi/agent/extensions/pi-rtk-optimizer/config.json".source = ./pi-rtk-optimizer.json;
-
       home.packages = [
         safe-pi
         self.packages.${pkgs.stdenv.hostPlatform.system}.pi-acp
         pkgs.rtk # for pi-rtk-optimizer, reduces tokens from bash commands
       ];
 
-      # Pi-specific nono profile, extending the agent-agnostic
-      # base installed by the nono aspect (see ../nono/nono-profile-agents.jsonc).
-      home.file.".config/nono/profiles/pi.jsonc".source = ./nono-profile-pi.jsonc;
+      home.file = {
+        ".pi/agent/models.json".source = ./models.json;
 
-      home.file.".pi/agent/models.json".source = ./models.json;
+        # Pi-specific nono profile, extending the agent-agnostic
+        # base installed by the nono aspect (see ../nono/nono-profile-agents.jsonc).
+        ".config/nono/profiles/pi.jsonc".source = ./nono-profile-pi.jsonc;
+
+        # Inform the agent about the sandbox it's running inside of.
+        ".pi/agent/extensions/nono-sandbox.ts".source = "${nono-packs-src}/pi/extensions/nono-sandbox.ts";
+        ".pi/agent/skills/nono-sandbox".source = "${nono-packs-src}/pi/skills/nono-sandbox";
+
+        # pi-rtk-optimizer config (npm package in ~/.pi/agent/settings.json).
+        # showRewriteNotifications: false keeps the RTK rewrite notice hidden
+        # while still rewriting bash commands via rtk. Changes made via the
+        # extension's /rtk modal replace this symlink with a local file;
+        # edit this instead so they survive a rebuild.
+        ".pi/agent/extensions/pi-rtk-optimizer/config.json".source = ./pi-rtk-optimizer.json;
+      };
     };
 }
