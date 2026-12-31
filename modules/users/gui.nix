@@ -130,8 +130,10 @@
           let
             browser = "firefox.desktop";
             imageViewer = "gthumb.desktop";
+            editor = "emacs.desktop";
           in
           {
+            "text/plain" = editor;
             "application/pdf" = "com.github.xournalpp.xournalpp.desktop";
             "application/x-gzip" = "org.gnome.FileRoller.desktop";
             "x-scheme-handler/http" = browser;
