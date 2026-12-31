@@ -61,5 +61,5 @@ for arg in "$@"; do
 done
 
 echo "Entering nono sandbox for $HERE"
-exec nono run --profile pi --allow-cwd "${extra_args[@]}" -- \
-    @PI@ "$@"
+exec nono run --profile @PROFILE@ --allow-cwd "${extra_args[@]}" -- \
+    @TARGET@ "$@"

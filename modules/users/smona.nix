@@ -19,8 +19,7 @@
         vim
         emacs
         tmux
-        pi
-        paseo
+        agents
         nix
 
         # Terminal themes (tmux, oh-my-posh, btop, ...) need this on

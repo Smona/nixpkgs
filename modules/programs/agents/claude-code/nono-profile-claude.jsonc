@@ -1,0 +1,19 @@
+// Claude Code-specific sandbox grants on top of the
+// agent-agnostic base in ../nono/agents.jsonc.
+{
+  "extends": "agents",
+  "meta": {
+    "name": "claude",
+    "description": "Sandboxed Claude Code (nix-managed)",
+  },
+  "filesystem": {
+    "allow": [
+      "$HOME/.claude", // claude state, settings, history
+    ]
+  },
+  "network": {
+    "allow_domain": [
+      "api.anthropic.com",
+    ]
+  },
+}

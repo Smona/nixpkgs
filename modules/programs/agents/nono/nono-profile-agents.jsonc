@@ -1,11 +1,15 @@
-// Sandboxed pi coding agent (nix-managed). Extends `default`
-// (deny_credentials, dangerous_commands, system paths, ...),
-// then adds pi's runtime needs.
+// Base sandbox for coding agents (nix-managed). Extends
+// `default` (deny_credentials, dangerous_commands, system
+// paths, ...), then adds the shared runtime, filesystem,
+// environment, and proxy-network needs. Agent-specific
+// profiles (e.g. ../pi/pi.jsonc) extend this and only add
+// their own grants; array fields are appended/deduplicated
+// on inheritance.
 {
   "extends": "default",
   "meta": {
-    "name": "pi",
-    "description": "Sandboxed pi coding agent (nix-managed)",
+    "name": "agents",
+    "description": "Base sandbox for coding agents (nix-managed)",
   },
   // Runtime groups borrowed from the nolabs-ai/pi pack, plus
   // platform-specific sysfs / user caches.
@@ -24,13 +28,11 @@
   "workdir": { "access": "readwrite" },
   "filesystem": {
     "allow": [
-      "$HOME/.pi", // pi state, extensions, skills
-      "/tmp" // daemon-generated extension / mcp-config files live here
+      "/tmp", // daemon-generated extension / mcp-config files live here
     ],
     "read": [
       "$HOME/.agents/skills", // upstream Paseo skills
       "$HOME/.paseo", // daemon socket / config for the `paseo` CLI
-      "$HOME/.claude"
     ],
     "read_file": [
       "$HOME/.gitconfig.local",
@@ -67,10 +69,10 @@
       "LD",
       "CFLAGS",
       "CXXFLAGS",
-      "LDFLAGS"
+      "LDFLAGS",
     ],
     "set_vars": {
-      "PS1": "sandbox\\$ " // mark sandboxed shells in the prompt
+      "PS1": "sandbox\\$ ", // mark sandboxed shells in the prompt
     },
   },
   // Outbound network goes through nono's proxy, restricted to
@@ -97,10 +99,6 @@
       "index.crates.io",
       "proxy.golang.org",
       "sum.golang.org",
-      // Local llamacpp server as a bare IP literal: the proxy
-      // forwards it as plain HTTP (credential routes would
-      // reject it: HTTPS-only except loopback).
-      "192.168.0.25",
     ]
   },
 }

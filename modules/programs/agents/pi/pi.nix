@@ -1,13 +1,13 @@
 # Configuration for the Pi coding agent harness
 #
-# Sandboxed with nono (Landlock on Linux, Seatbelt on macOS) via a
-# nix-managed user profile at ~/.config/nono/profiles/pi.jsonc, rather
-# than the nolabs-ai/pi registry pack: `nono pull` is imperative, while
-# this stays declarative and auditable. The profile borrows the pack's
-# group choices (nix_runtime, git_config, runtimes) but adds network
-# restriction, which the pack leaves unrestricted.
+# Sandboxed with nono (Landlock on Linux, Seatbelt on macOS) via the
+# profile in ../nono/nono-profile-pi.jsonc, rather than the nolabs-ai/pi registry
+# pack: `nono pull` is imperative, while this stays declarative and
+# auditable. The profile borrows the pack's group choices
+# (nix_runtime, git_config, runtimes) but adds network restriction,
+# which the pack leaves unrestricted.
 
-{ self, ... }:
+{ self, den, ... }:
 {
   # TODO: re-evaluate if it's fixed
   # packages.little-coder = pkgs.buildNpmPackage rec {
@@ -25,6 +25,10 @@
   # };
 
   # TODO: add keybind for vterm-send-escape in vterm buffers
+  # The nono profile this wrapper runs under lives in the
+  # nono aspect; pull it in so pi is self-contained.
+  den.aspects.pi.includes = [ den.aspects.nono ];
+
   den.aspects.pi.homeManager =
     {
       pkgs,
@@ -45,6 +49,9 @@
       pi-with-extensions = (
         pkgs.symlinkJoin {
           name = "pi-coding-agent";
+          # Forward identity so the sandbox wrapper can
+          # inherit version/meta/pname from this package.
+          passthru = { inherit (pkgs.pi-coding-agent) version meta pname; };
           buildInputs = [ pkgs.makeWrapper ];
           paths = [ pkgs.pi-coding-agent ];
           postBuild = ''
@@ -59,16 +66,14 @@
         }
       );
 
-      # Thin wrapper around nono: cwd guard + git-worktree gitdir
-      # detection, then hand off to the `pi` nono profile. The profile
-      # itself carries the filesystem grants, env allowlist, and
-      # network policy (see home.file below).
-      safe-pi = pkgs.writeShellApplication {
+      # Sandboxed `pi` binary, via the shared nono wrapper
+      # (../nono/_wrap.nix): cwd guard + git-worktree gitdir
+      # detection, then `nono run --profile pi`.
+      safe-pi = import ../nono/_wrap.nix {
+        inherit pkgs;
         name = "pi";
-        runtimeInputs = [ pkgs.nono ];
-        text = builtins.replaceStrings [ "@PI@" ] [ "${pi-with-extensions}/bin/pi" ] (
-          builtins.readFile ./pi/safe-pi.sh
-        );
+        profile = "pi";
+        package = pi-with-extensions;
       };
     in
     {
@@ -82,7 +87,7 @@
       # while still rewriting bash commands via rtk. Changes made via the
       # extension's /rtk modal replace this symlink with a local file;
       # edit this instead so they survive a rebuild.
-      home.file.".pi/agent/extensions/pi-rtk-optimizer/config.json".source = ./pi/pi-rtk-optimizer.json;
+      home.file.".pi/agent/extensions/pi-rtk-optimizer/config.json".source = ./pi-rtk-optimizer.json;
 
       home.packages = [
         safe-pi
@@ -90,12 +95,11 @@
         pkgs.rtk # for pi-rtk-optimizer, reduces tokens from bash commands
       ];
 
-      # User-level nono profile for pi (policy itself in
-      # pi/pi.jsonc). The wrapper adds per-run grants on top
-      # (worktree gitdirs, Paseo bridge port).
-      home.file.".config/nono/profiles/pi.jsonc".source = ./pi/pi.jsonc;
+      # Pi-specific nono profile, extending the agent-agnostic
+      # base installed by the nono aspect (see ../nono/nono-profile-agents.jsonc).
+      home.file.".config/nono/profiles/pi.jsonc".source = ./nono-profile-pi.jsonc;
 
       # TODO: explain the sandbox the agent is running in to it in the system prompt.
-      home.file.".pi/agent/models.json".source = ./pi/models.json;
+      home.file.".pi/agent/models.json".source = ./models.json;
     };
 }

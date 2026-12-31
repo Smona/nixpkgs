@@ -1,0 +1,24 @@
+// Pi-specific sandbox grants on top of the agent-agnostic
+// base in ../nono/agents.jsonc. Only the pi-only paths and
+// the local model server are added here; everything else is
+// inherited.
+{
+  "extends": "agents",
+  "meta": {
+    "name": "pi",
+    "description": "Sandboxed pi coding agent (nix-managed)",
+  },
+  "filesystem": {
+    "allow": [
+      "$HOME/.pi", // pi state, extensions, skills
+    ]
+  },
+  "network": {
+    "allow_domain": [
+      // Local llamacpp server as a bare IP literal: the proxy
+      // forwards it as plain HTTP (credential routes would
+      // reject it: HTTPS-only except loopback).
+      "192.168.0.25",
+    ]
+  },
+}
