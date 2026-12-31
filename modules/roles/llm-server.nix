@@ -90,7 +90,8 @@
                       # --no-mmap strictly improves model loading speed, and has no negative effect on
                       #   RAM usage because we are always aiming to fit everything on the GPU.
                       #   WIP: disabling no-mmap since i actually do want to push it to the limit ^ ^
-                      baseArgs = "--verbosity 4 --jinja --n-gpu-layers 999 --threads 12 --kv-unified --port \${PORT}";
+                      # --cache-ram is in MiB: 16384 = 16 GiB of prompt-cache RAM.
+                      baseArgs = "--verbosity 4 --jinja --n-gpu-layers 999 --threads 12 --kv-unified --cache-ram 16384 --port \${PORT}";
                       # conservatively quantize the KV cache
                       quantizeArgs = "-ctk q8_0 -ctv q8_0";
                       # q8_0 KV quantization unlocks a ton more context, and doesn't seem to have downsides on dense models tested so far.
