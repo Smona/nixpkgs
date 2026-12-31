@@ -1,6 +1,14 @@
 HERE="$(realpath .)"
+# Paseo's global provider-snapshot probe starts an RPC session
+# from $HOME (and its --version probe from /). Refusing those
+# cwds killed the probe; granting them via --allow-cwd would
+# hand the sandbox the whole home (workdir is readwrite).
+# Instead, sandbox without --allow-cwd: the profile's own
+# grants (~/.pi, /tmp) still cover a catalog/state probe.
+broad=0
 if [ "$HERE" = "/" ] || [ "$HERE" = "$HOME" ]; then
-    echo "refusing to sandbox $HERE (too broad)"; exit 1
+    broad=1
+    echo "warning: sandboxing $HERE without --allow-cwd (too broad to grant)" >&2
 fi
 
 # Expose git metadata for linked worktrees, where .git is a
@@ -60,6 +68,10 @@ for arg in "$@"; do
     prev="$arg"
 done
 
-echo "Entering nono sandbox for $HERE"
-exec nono run --profile @PROFILE@ --allow-cwd "${extra_args[@]}" -- \
+# Banner to stderr: stdout carries the child's protocol
+# (e.g. pi's JSONL RPC), where a stray line is an invalid frame.
+echo "Entering nono sandbox for $HERE" >&2
+nono_args=(run --profile @PROFILE@)
+[ "$broad" -eq 0 ] && nono_args+=(--allow-cwd)
+exec nono "${nono_args[@]}" "${extra_args[@]}" -- \
     @TARGET@ "$@"
