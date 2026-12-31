@@ -276,6 +276,13 @@
 (after! rjsx-mode
   (setq js--prettify-symbols-alist '()))
 
+(after! projectile
+  (setq projectile-project-search-path '("~/dev"))
+  ;; Disable auto-adding sub-projects in a repo workspace
+  (setq projectile-project-root-files-bottom-up '(".git"))
+  (setq projectile-auto-cleanup-known-projects t)
+  (setq projectile-auto-discover t))
+
 (use-package! dirvish
   :config
   (dirvish-override-dired-mode)
