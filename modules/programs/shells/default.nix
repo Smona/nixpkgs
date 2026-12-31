@@ -153,22 +153,6 @@
       # https://github.com/nix-community/nix-direnv
       programs.direnv.nix-direnv.enable = true;
 
-      programs.gh = {
-        enable = true;
-        settings = {
-          # https is more secure than local keys since tokens expire, and gh makes it easy to set up.
-          # the 1password SSH agent is even more secure since it prompts for authorization, but this
-          # makes git operations performed by agents fragile, and requires physical proximity to the
-          # host device to accept the prompts.
-          git_protocol = "https";
-          prompt = "enabled";
-          aliases = {
-            co = "pr checkout";
-            pv = "pr view";
-          };
-        };
-      };
-
       # This is required to properly set up the login shell on some linux systems,
       # even if I don't really use bash.
       programs.bash.enable = true;

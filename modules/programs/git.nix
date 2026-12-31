@@ -11,6 +11,7 @@
     {
       home.packages = with pkgs; [
         git-filter-repo
+        glab # GitLab CLI (no Home Manager module; run `glab auth login`)
       ];
 
       programs.git = {
@@ -49,6 +50,12 @@
           # Forges
           github.user = "Smona";
           gitlab.user = "Smona";
+          # GitLab credential helper, mirroring what the gh module adds for
+          # GitHub (leading "" resets any inherited helpers).
+          credential."https://gitlab.com".helper = [
+            ""
+            "${pkgs.glab}/bin/glab auth git-credential"
+          ];
         };
         attributes = [ "*.lockb binary diff=lockb" ];
         ignores = [
@@ -78,6 +85,22 @@
           ".claude"
         ];
       };
+      programs.gh = {
+        enable = true;
+        settings = {
+          # https is more secure than local keys since tokens expire, and gh makes it easy to set up.
+          # the 1password SSH agent is even more secure since it prompts for authorization, but this
+          # makes git operations performed by agents fragile, and requires physical proximity to the
+          # host device to accept the prompts.
+          git_protocol = "https";
+          prompt = "enabled";
+          aliases = {
+            co = "pr checkout";
+            pv = "pr view";
+          };
+        };
+      };
+
       # Fancier git diffs
       programs.delta = {
         enable = true;
