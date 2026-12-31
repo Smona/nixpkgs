@@ -36,6 +36,11 @@
     ],
     "read_file": [
       "$HOME/.gitconfig.local",
+      // Yarn 1 (nixpkgs 1.22 / bundled 1.19) parses ~/.yarnrc
+      // during rc loading, before any project work, so a
+      // missing grant fails even `yarn --version`. Read-only:
+      // yarn only reads it, and it may carry a yarn-path.
+      "$HOME/.yarnrc",
     ]
   },
   "environment": {
