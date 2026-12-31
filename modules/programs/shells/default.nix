@@ -156,7 +156,11 @@
       programs.gh = {
         enable = true;
         settings = {
-          git_protocol = "ssh";
+          # https is more secure than local keys since tokens expire, and gh makes it easy to set up.
+          # the 1password SSH agent is even more secure since it prompts for authorization, but this
+          # makes git operations performed by agents fragile, and requires physical proximity to the
+          # host device to accept the prompts.
+          git_protocol = "https";
           prompt = "enabled";
           aliases = {
             co = "pr checkout";
