@@ -594,3 +594,18 @@
         :leader
         :desc "Presentation mode"
         "t p" #'org-present))
+
+;; Always display breadcrumbs in echo area, rather than just when hovering the heading
+(after! org
+  (defun +org-eldoc-get-breadcrumb-anywhere ()
+    "Like `org-eldoc-get-breadcrumb', but works in heading bodies too."
+    (when (derived-mode-p 'org-mode)
+      (save-excursion
+        (when (ignore-errors (org-back-to-heading t))
+          (org-format-outline-path
+           (org-get-outline-path t)
+           (frame-width)
+           nil
+           org-eldoc-breadcrumb-separator)))))
+  (advice-add 'org-eldoc-get-breadcrumb
+              :override #'+org-eldoc-get-breadcrumb-anywhere))
