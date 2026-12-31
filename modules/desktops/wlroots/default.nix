@@ -42,7 +42,6 @@
             grim
             slurp
             playerctl
-            rofimoji
             fusuma
 
             cmd.tao

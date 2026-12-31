@@ -55,9 +55,10 @@ commonOptions
       primaryMod = true;
       key = "period";
       command = [
-        "rofimoji"
-        "--skin-tone"
-        "light"
+        "vicinae"
+        "cmd"
+        "launch"
+        "core:search-emojis"
       ];
     }
     {
