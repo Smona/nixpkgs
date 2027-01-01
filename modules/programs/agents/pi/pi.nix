@@ -32,6 +32,7 @@
   den.aspects.pi.homeManager =
     {
       pkgs,
+      lib,
       config,
       ...
     }:
@@ -45,7 +46,10 @@
       # mount, not writable by home-manager.)
       nono-packs-src = self.packages.${pkgs.stdenv.hostPlatform.system}.nono-packs;
 
-      # TODO: install extensions declaratively
+      # Extensions are declarative: npm packages are seeded into settings.json
+      # (see overlayJsonFile below) and pi installs them on startup. This
+      # wrapper only puts nodejs on PATH and points npm at ~/.pi/npm/ for those
+      # installs.
       pi-with-extensions = (
         pkgs.symlinkJoin {
           name = "pi-coding-agent";
@@ -87,35 +91,28 @@
       home.file = {
         ".pi/agent/models.json".source = ./models.json;
 
-        # MCP servers for pi's built-in MCP support (see pi docs
-        # mcp.md). mcp-nixos from nixpkgs, not `uvx mcp-nixos`:
-        # pinned, offline, and its absolute path survives the
-        # nono sandbox's filtered PATH. Stdio is the server's
-        # default transport. `deferred` exposure: tools are
-        # not declared until tool_search loads a match, so
-        # they cost nothing on prompts that don't need nix
-        # docs. The pi nono profile grants the upstreams
-        # it queries (nono-profile-pi.jsonc).
+        # MCP servers for pi's built-in MCP support (see pi docs mcp.md).
+        # `codemode` exposure (not `deferred`): tools are reached via codemode
+        # scripts (`api()`/`tools.*`), so the declared tool list — and therefore
+        # the llama.cpp prompt-cache prefix — never changes mid-conversation.
+        # The pi nono profile must grant any upstreams queried
+        # (nono-profile-pi.jsonc).
         ".pi/agent/mcp.json".source = pkgs.writeText "pi-mcp.json" (
           builtins.toJSON {
             mcpServers.nixos = {
               type = "stdio";
               command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
               args = [ ];
-              exposure = "deferred";
+              exposure = "codemode";
               description = "Search NixOS, Home Manager, nix-darwin, nixvim, package and flake documentation and options.";
             };
           }
         );
 
-        # Static system-prompt addition (not an AGENTS.md
-        # context file): nudges the model to discover the
-        # deferred `nixos` MCP tools via tool_search instead
-        # of answering nix questions from memory. Static, so
-        # unlike `direct` tool declarations it does not bust
-        # the provider's prompt cache when the server
-        # connects. Project .pi/APPEND_SYSTEM.md would take
-        # precedence over this.
+        # Static system-prompt addition: nudges the model to look up nix
+        # questions with the `nixos` MCP tools via codemode instead of answering
+        # from memory. Static, so it does not bust the provider's prompt cache.
+        # Project .pi/APPEND_SYSTEM.md would take precedence over this.
         ".pi/agent/APPEND_SYSTEM.md".source = ./APPEND_SYSTEM.md;
 
         # Pi-specific nono profile, extending the agent-agnostic
@@ -132,6 +129,43 @@
         # extension's /rtk modal replace this symlink with a local file;
         # edit this instead so they survive a rebuild.
         ".pi/agent/extensions/pi-rtk-optimizer/config.json".source = ./pi-rtk-optimizer.json;
+      };
+
+      # User-level pi settings, merged into the existing
+      # ~/.pi/agent/settings.json on activation: pi rewrites this file at
+      # runtime (model switches, `pi install`, changelog bumps), so a
+      # home-manager symlink would silently drop those writes. The merge asserts
+      # only the enforced keys and preserves everything else pi owns.
+      # `lastChangelogVersion` tracks the pi package version, so the changelog
+      # never shows in the TUI.
+      home.activation.pi-settings = self.lib.overlayJsonFile {
+        inherit pkgs lib;
+        path = ".pi/agent/settings.json";
+        set = {
+          defaultProvider = "llamacpp";
+          defaultModel = "Muse-Glimmer-1.5-30B";
+          defaultThinkingLevel = "high";
+          hideThinkingBlock = true;
+          # TODO: switch between the noctalia and catppuccin
+          # themes based on host.desktop.compositor (noctalia
+          # for wlroots compositors, catppuccin otherwise).
+          theme = "noctalia";
+          # Keep the declared tool list (and therefore the
+          # llama.cpp prompt-cache prefix) stable: codemode
+          # for deferred tools, and no tool_search builtin
+          # for Paseo deferred tools to fall back to.
+          defaultTools = [ "+codemode" ];
+          extensions = [ "-builtin:tool-search" ];
+          lastChangelogVersion = pkgs.pi-coding-agent.version;
+        };
+        # Seed only when absent, so runtime `pi install`
+        # additions survive rebuilds.
+        seed = {
+          packages = [
+            "npm:@juicesharp/rpiv-ask-user-question"
+            "npm:pi-rtk-optimizer"
+          ];
+        };
       };
     };
 }
