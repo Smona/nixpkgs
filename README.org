@@ -12,13 +12,9 @@ Now with more dendrites!
 
 ** Recommended manual steps
 *** Set up 1password
-1password has to be installed at the system level to support the browser
-integration, system authentication, and the SSH agent. On NixOS it will already
-be installed, but otherwise go ahead and install it from your operating system's
-package manager.
+1password has to be installed at the system level to support the browser integration, system authentication, and the SSH agent. On NixOS it will already be installed, but otherwise go ahead and install it from your operating system's package manager.
 
-After installing, log in to 1password. 1password settings are managed, so the
-SSH agent and system authentication will be automatically enabled.
+After installing, log in to 1password. 1password settings can't be managed declaratively due to its settings file's cryptographic security features, so make sure to enable the SSH agent, system authentication, and other developer features after logging in the first time.
 
 *** Set up syncthing shared folders
 home-manager will install syncthing and enable its systemd service on machines

@@ -7,24 +7,6 @@
   den.aspects._1password = {
     includes = [ (den.batteries.unfree [ "1password" ]) ];
 
-    homeManager = {
-      # TODO: get this working on darwin
-      # FIXME: this is breaking 1password settings currently
-      # can we instead seed a writeable file?
-      # xdg.configFile."1password-settings" = {
-      #   target = "1Password/settings/settings.json";
-      #   text = ''
-      #     {
-      #       "app.double": false,
-      #       "security.authenticatedUnlock.enabled": true,
-      #       "sshAgent.enabled": true,
-      #       "sshAgent.storeKeyTitles": true,
-      #       "sshAgent.sshAuthorizatonModel": "application"
-      #     }
-      #   '';
-      # };
-    };
-
     hmLinux = { config, lib, ... }: {
       options._1passwordBinary = lib.mkOption {
         type = lib.types.str;
