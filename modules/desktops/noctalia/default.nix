@@ -23,6 +23,7 @@
       programs.noctalia = {
         enable = true;
         systemd.enable = true;
+        settings = ./settings.toml;
       };
 
       home.packages = with pkgs; [
@@ -30,7 +31,6 @@
 
         # TODO: declaratively add to firefox native extensions
         pywalfox-native # support firefox & thunderbird themes
-
 
         # gdbus required for Phone Connect plugin
         glib

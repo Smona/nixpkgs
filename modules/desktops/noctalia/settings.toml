@@ -1,0 +1,411 @@
+config_version = 20
+
+[accessibility]
+font_scale = 1.1500000096857548
+
+[bar.default]
+background_opacity = 0.6899999845772982
+capsule = true
+capsule_opacity = 0.5599999874830246
+capsule_padding = 5.0
+capsule_thickness = 0.699999988079071
+center = [ "status", "workspaces", "bar" ]
+end = [
+    "media",
+    "tray",
+    "network",
+    "bluetooth",
+    "brightness",
+    "volume",
+    "battery",
+    "weather",
+    "clock",
+    "notifications",
+    "privacy"
+]
+margin_ends = 0
+padding = 11
+start = [ "nix-monitor", "summary", "active_window" ]
+widget_spacing = 5
+
+    [bar.default.dead_zone.actions]
+    scroll_down = "exec niri msg action focus-workspace-down"
+    scroll_up = "exec niri msg action focus-workspace-up"
+
+    [bar.default.monitor.HDMI-A-1]
+    enabled = false
+
+[brightness]
+enable_ddcutil = true
+
+[calendar]
+enabled = true
+event_time_format = "%I:%M %p"
+
+    [calendar.account.personal_google]
+    calendars = [
+        "p2s62j1glcm2of7co1qoumio84@group.calendar.google.com",
+        "vd2fv1o8rg3jemlqurahcanrjegnkj8t@import.calendar.google.com",
+        "rcg10ecrp7rvmvq98tcc5p4sv8@group.calendar.google.com",
+        "a58o5o0pl8o5t8e4b7kbrfad58@group.calendar.google.com",
+        "2gpm2vkb3abjq6c0ap3jjf6go4@group.calendar.google.com",
+        "en.usa#holiday@group.v.calendar.google.com",
+        "esfat8ooatdiffoh18oj7m3b6c@group.calendar.google.com",
+        "74chatojc6suuv06okedrn7kog@group.calendar.google.com",
+        "siu5sj4s806kpmp6bd3rufavak@group.calendar.google.com",
+        "3tlqfme2ojj099qmr7rom071so@group.calendar.google.com",
+        "family09577976558375100149@group.calendar.google.com",
+        "mason.bourgeois@gmail.com"
+    ]
+    color = "hover"
+    name = "Personal"
+    type = "google"
+
+    [calendar.account.work_google]
+    calendars = [
+        "cobaltrobotics.com_j07256v34c0ru46s6lnl32rnrk@group.calendar.google.com",
+        "cobaltrobotics.com_c2ludgfrf54c30f49n80v2sjb0@group.calendar.google.com",
+        "mel@cobaltai.com",
+        "0bdce6643152de9a8d4f569dcf05065b52a680112cebf6097c595a92ae0d7e12@group.calendar.google.com",
+        "cobaltrobotics.com_tdoj8nukt651bopk8fb1a1j3n4@group.calendar.google.com",
+        "jc180ekkn5ba5klpeb8hnrgnljditnqr@import.calendar.google.com",
+        "lq5oorilnhlmdabi1q34k18r1nfkm297@import.calendar.google.com"
+    ]
+    name = "Work"
+    type = "google"
+
+[control_center]
+show_avatar_border = false
+sidebar = "full"
+sidebar_section = "none"
+width = 850
+
+    [[control_center.shortcuts]]
+    type = "caffeine"
+
+    [[control_center.shortcuts]]
+    type = "notification"
+
+    [[control_center.shortcuts]]
+    type = "nightlight"
+
+    [[control_center.shortcuts]]
+    type = "dark_mode"
+
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+[hooks]
+colors_changed = "reload_noctalia_theme"
+
+[location]
+auto_locate = true
+
+[lockscreen]
+blur_intensity = 0.09999999776482582
+grace_period_seconds = 4
+transition = [ "crt", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "vortex", "wipe", "zoom" ]
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@DP-1",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000002",
+    "lockscreen-widget-0000000000000004",
+    "lockscreen-widget-0000000000000005"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1600.0
+    cy = 1151.0
+    output = "DP-1"
+    placement_height = 1333.0
+    placement_width = 3200.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 144.0
+    box_width = 384.0
+    cx = 1600.0
+    cy = 218.5
+    output = "DP-1"
+    placement_height = 1333.0
+    placement_width = 3200.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = false
+        clock_style = "digital"
+        color = "primary"
+        format = "{:%I:%M %p}"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 496.0
+    box_width = 944.0
+    cx = 1600.0
+    cy = 546.5
+    output = "DP-1"
+    placement_height = 1333.0
+    placement_width = 3200.0
+    rotation = 0.0
+    type = "fancy_audio_visualizer"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background = false
+        fade_when_idle = true
+        rotation_speed = 0.2
+        visualization_mode = "bars_rings"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
+    box_height = 160.0
+    box_width = 384.0
+    cx = 1600.0
+    cy = 906.5
+    output = "DP-1"
+    placement_height = 1333.0
+    placement_width = 3200.0
+    rotation = 0.0
+    type = "volume"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000005]
+    box_height = 400.0
+    box_width = 592.0
+    cx = 2880.0
+    cy = 1114.5
+    output = "DP-1"
+    placement_height = 1333.0
+    placement_width = 3200.0
+    rotation = 0.0
+    type = "calendar"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000005.settings]
+        show_events_location = false
+
+[nightlight]
+enabled = true
+
+[notification]
+monitors = [ "DP-1" ]
+position = "top_center"
+
+[osd]
+hide_delay_ms = 2000
+position = "bottom_center"
+
+    [osd.kinds]
+    media = false
+    media_volume = false
+
+[plugin_settings."avivbintangaringga/nix-monitor"]
+clean_command = "clean"
+update_command = "update"
+
+[plugin_settings."icefish/phone-connect"]
+battery_display = "percent"
+state_update_interval = 10
+
+[plugin_settings."pozzoo/hassio"]
+ha_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJkMjk3NWMwMDU1ZGM0MDM2YTBmOGNhMTI1NjgzOGFhOCIsImlhdCI6MTc3OTk2MjAzOSwiZXhwIjoyMDk1MzIyMDM5fQ.ztDIVS-lXZVB867K2y8YLIzJNwd3hjYn523S4kKUTPU"
+ha_url = "https://cozy.smona.dev"
+
+[plugins]
+enabled = [ "pozzoo/hassio", "icefish/phone-connect", "avivbintangaringga/nix-monitor", "tmelik/system-monitor" ]
+
+[shell]
+card_borders = false
+niri_overview_close_on_launch_enabled = true
+settings_window_translucent = true
+time_format = "{:%I:%M %p}"
+
+    [shell.launcher]
+    category_icons_only = true
+    layout = "simple"
+    show_app_actions = true
+
+    [shell.panel]
+    open_near_click_control_center = true
+    session_placement = "floating"
+    session_position = "center"
+    transparency_mode = "soft"
+
+    [shell.screen_corners]
+    enabled = true
+    size = 36
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+    [[shell.session.actions]]
+    action = "command"
+    command = "notify-send 'Noctalia' 'Custom session entry'"
+    countdown_seconds = 0.0
+    enabled = false
+    variant = "default"
+
+[theme]
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "emacs", "gtk3", "gtk4", "kitty", "niri" ]
+    community_ids = [ "pi-agent", "pywalfox", "discord", "obsidian", "vicinae", "oh-my-posh" ]
+
+[wallpaper]
+directory = "/mnt/share/Pictures/Wallpapers"
+transition = [ "crt", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "vortex", "wipe", "zoom" ]
+
+    [wallpaper.default]
+    path = "/mnt/share/Pictures/Wallpapers/catppuccin/flowers-21.png"
+
+[weather]
+unit = "imperial"
+
+[widget.active_window]
+max_length = 800
+
+[widget.bar]
+type = "icefish/phone-connect:bar"
+
+[widget.brightness]
+show_label = false
+
+[widget.clock]
+format = "{:%a %b %d  %I:%M %p}"
+
+[widget.media]
+art_size = 38
+capsule = false
+hide_when_no_media = true
+max_length = 800
+show_progress = true
+title_scroll = "on_hover"
+
+[widget.network]
+show_label = false
+
+[widget.nix-monitor]
+checking_color = "secondary"
+show_text = false
+type = "avivbintangaringga/nix-monitor:nix-monitor"
+up_to_date_color = "primary"
+update_available_color = "hover"
+
+[widget.privacy]
+hide_inactive = true
+
+[widget.status]
+type = "pozzoo/hassio:status"
+
+[widget.summary]
+scale = 0.9000000000000001
+show_disk = false
+show_download = false
+show_swap = false
+show_upload = false
+type = "tmelik/system-monitor:summary"
+
+[widget.sysmon]
+stat = "cpu_temp"
+
+[widget.volume.actions]
+middle = "exec tao"
+scroll_down = "volume-up"
+scroll_up = "volume-down"
+
+[widget.workspaces]
+show_labels = false
