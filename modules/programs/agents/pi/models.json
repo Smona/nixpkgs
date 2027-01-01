@@ -33,7 +33,7 @@
           "id": "Muse-Glimmer-1.5-30B",
           "name": "Muse Glimmer 1.5",
           "reasoning": true,
-          "contextWindow": 240000,
+          "contextWindow": 200000,
           "thinkingLevelMap": {
             "minimal": null,
             "xhigh": "xhigh",

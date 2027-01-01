@@ -179,7 +179,7 @@
                       # Dense vision model; --no-mmproj drops the vision projector to free
                       # VRAM for context (remove it if you want image/video input).
                       "Muse-Glimmer-1.5-30B" = {
-                        cmd = "${llama-cpp-with-repo} unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q5_K_M --no-mmproj --ctx-size 240000 ${dflashArgs} ${denseArgs}";
+                        cmd = "${llama-cpp-with-repo} unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q5_K_M --no-mmproj --ctx-size 200000 ${dflashArgs} ${denseArgs}";
                         filters = glimmerFilters;
                       };
                       # Q5_K_S runs super fast, but writing quality is significantly degraded compared to the XL.
